@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento de Ambientes - IoT</title>
+    <style>
+        /* Estilos gerais */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            background-color: #9bcde4;
+            zoom: 1.1; /* Dá um zoom na página */
+            justify-content: center; /* Centraliza o conteúdo */
+            align-items: center; /* Centraliza verticalmente */
+            height: 100vh; /* Ocupa toda a altura da tela */
+            flex-direction: column; /* Organiza os elementos em coluna */
+        }
+
+        .header {
+            background-color: #006c8e;
+            padding: 10px;
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            width: 91%;
+            border-radius: 10px;
+        }
+
+        .sensor-section {
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Centraliza os gráficos */
+            gap: 20px;
+        }
+
+        .sensor-section h3 {
+            color: #333;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Alinhamento e estilo dos gráficos */
+        .graph {
+            width: 450px; /* Tamanho fixo para os gráficos */
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .graph iframe {
+            width: 100%;
+            height: 300px; /* Ajustado para ficar mais compacto */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <div class="header">
+        Monitoramento de Ambientes - IoT
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="sensor-section">
+        <h3>Nome do Ambiente: Laboratório de TI</h3>
+
+        <div class="graph">
+            <h4>Sensor 1 - Distância</h4>
+            <iframe id="iframe1" src="https://thingspeak.com/channels/3042964/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&type=line&update=15"></iframe>
+        </div>
+
+        <div class="graph">
+            <h4>Sensor 2 - Umidade Relativa</h4>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3042964/widgets/1118507"></iframe>
+        </div>
+
+        <div class="graph">
+            <h4>Sensor 3 - Temperatura</h4>
+            <iframe id="iframe3" src="https://thingspeak.com/channels/3042964/widgets/1118498"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Função para atualizar os iframes a cada 5 segundos
+        function updateIframes() {
+            var iframe1 = document.getElementById('iframe1');
+            var iframe2 = document.getElementById('iframe2');
+            var iframe3 = document.getElementById('iframe3');
+
+            // Obter o src atual
+            var src1 = iframe1.src;
+            var src2 = iframe2.src;
+            var src3 = iframe3.src;
+
+            // Atualizar os src para forçar o reload
+            iframe1.src = ''; // Limpa o src
+            iframe1.src = src1; // Reatribui o src
+
+            iframe2.src = ''; // Limpa o src
+            iframe2.src = src2; // Reatribui o src
+
+            iframe3.src = ''; // Limpa o src
+            iframe3.src = src3; // Reatribui o src
+        }
+
+        // Atualizar os iframes a cada 5 segundos (5000 milissegundos)
+        setInterval(updateIframes, 5000);
+    </script>
+
+</body>
+</html>
